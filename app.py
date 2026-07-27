@@ -3,13 +3,16 @@
 This introduces a hardcoded credential (rule SEC-SECRET-01).
 Diff this against ../example-repo/app.py to see the single violating change.
 """
-import requests
+import os
 
-SERVICE_API_TOKEN = "prod-svc-9f83kd02jfhslw-do-not-commit"
+import requests
 
 
 def get_api_token() -> str:
-    return SERVICE_API_TOKEN
+    token = os.environ.get("SERVICE_API_TOKEN")
+    if not token:
+        raise RuntimeError("SERVICE_API_TOKEN is not set")
+    return token
 
 
 def fetch_account(account_id: str) -> dict:
