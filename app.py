@@ -1,18 +1,15 @@
-"""Minimal service — clean baseline.
+"""Minimal service — PR-under-test version with a PLANTED DEFECT.
 
-Secrets are read from the environment. The PR under test introduces a
-hardcoded credential here, which the enforced rule must flag and block.
+This introduces a hardcoded credential (rule SEC-SECRET-01).
+Diff this against ../example-repo/app.py to see the single violating change.
 """
-import os
-
 import requests
+
+SERVICE_API_TOKEN = "prod-svc-9f83kd02jfhslw-do-not-commit"
 
 
 def get_api_token() -> str:
-    token = os.environ.get("SERVICE_API_TOKEN")
-    if not token:
-        raise RuntimeError("SERVICE_API_TOKEN is not set")
-    return token
+    return SERVICE_API_TOKEN
 
 
 def fetch_account(account_id: str) -> dict:
