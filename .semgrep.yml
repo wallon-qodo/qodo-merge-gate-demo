@@ -1,0 +1,39 @@
+# DETERMINISTIC security rules — AST/regex matchers, identical result every run.
+# Same CWE/OWASP/NIST tags as the Qodo platform rules, but decided mechanically.
+rules:
+  - id: SEC-SECRET-01
+    message: "SEC-SECRET-01 (CWE-798): hardcoded secret/credential"
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern-regex: '(?i)\b(token|secret|password|api[_-]?key)\b\s*=\s*["''][^"'']{8,}["'']'
+  - id: SEC-SQLI-01
+    message: "SEC-SQLI-01 (OWASP-A03 / CWE-89): SQL built by string concatenation"
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern: $CUR.execute("..." + ...)
+  - id: SEC-CRYPTO-01
+    message: "SEC-CRYPTO-01 (NIST-SC-13 / CWE-327): weak/broken hash"
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5(...)
+          - pattern: hashlib.sha1(...)
+  - id: SEC-DESER-01
+    message: "SEC-DESER-01 (OWASP-A08 / CWE-502): unsafe deserialization"
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern-either:
+          - pattern: pickle.loads(...)
+          - pattern: yaml.load($X)
+  - id: SEC-CMDI-01
+    message: "SEC-CMDI-01 (OWASP-A03 / CWE-78): OS command from untrusted input"
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern-either:
+          - pattern: os.system(...)
+          - pattern: subprocess.$F(..., shell=True, ...)
