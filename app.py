@@ -1,8 +1,4 @@
-"""Minimal service — clean baseline.
-
-Secrets are read from the environment. The PR under test introduces a
-hardcoded credential here, which the enforced rule must flag and block.
-"""
+"""Minimal service — FIXED: token read from the environment."""
 import os
 
 import requests
@@ -23,7 +19,3 @@ def fetch_account(account_id: str) -> dict:
     )
     resp.raise_for_status()
     return resp.json()
-
-
-if __name__ == "__main__":
-    print(fetch_account("demo-account"))
